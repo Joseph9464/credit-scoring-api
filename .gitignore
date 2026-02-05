@@ -1,0 +1,7 @@
+.venv/
+__pycache__/
+*.pyc
+*.pkl
+*.ds_store
+loans.db
+loan_approval_dataset.csv
