@@ -1,0 +1,51 @@
+name: Financial risk scientific evaluation
+on:
+  push:
+    branches: [portfolio-ai-2027]
+    paths:
+      - 'risklab/**'
+      - 'tests/test_risklab.py'
+      - 'streamlit_risk/**'
+      - '.github/workflows/risk-evaluation.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  evaluate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      OMP_NUM_THREADS: '2'
+      OPENBLAS_NUM_THREADS: '2'
+      MKL_NUM_THREADS: '2'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install reproducible CPU dependencies
+        run: python -m pip install -r streamlit_risk/requirements.txt scipy==1.15.3 scikit-learn==1.6.1 xlrd==2.0.1 pytest==8.3.5
+      - name: Test splits, calibration, thresholds and diagnostics
+        run: python -m pytest -q tests/test_risklab.py
+      - name: Verify dashboard without results
+        run: python -c "from streamlit.testing.v1 import AppTest; app=AppTest.from_file('streamlit_risk/app.py').run(timeout=30); assert not app.exception, app.exception"
+      - name: Acquire historical public datasets
+        run: python -m risklab.data --output artifacts/raw
+      - name: Train, calibrate and evaluate frozen models
+        run: python -m risklab.evaluate --raw artifacts/raw --output artifacts/risk
+      - name: Verify both dashboard views with measured results
+        run: |
+          mkdir -p demo_risk
+          cp artifacts/risk/*_metrics.json demo_risk/
+          python -c "from streamlit.testing.v1 import AppTest; app=AppTest.from_file('streamlit_risk/app.py').run(timeout=30); assert not app.exception, app.exception; app.radio[0].set_value('Card fraud').run(timeout=30); assert not app.exception, app.exception"
+      - name: Record environment and provenance
+        run: |
+          cp artifacts/raw/provenance.json artifacts/risk/
+          python -m pip freeze > artifacts/risk/environment.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: risk-evaluation
+          path: artifacts/risk/
+          if-no-files-found: warn
+          retention-days: 30
