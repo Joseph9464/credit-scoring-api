@@ -1,0 +1,427 @@
+{
+  "task": "credit",
+  "selected": "gradient_boosting",
+  "validation": {
+    "logistic": {
+      "roc_auc": 0.7365516598685296,
+      "average_precision": 0.5158527561555201,
+      "brier": 0.14332198661740217,
+      "log_loss": 0.4588800705323772,
+      "prevalence": 0.22111111111111112
+    },
+    "gradient_boosting": {
+      "roc_auc": 0.7965261399723296,
+      "average_precision": 0.5751247728826792,
+      "brier": 0.13075547147553904,
+      "log_loss": 0.41783582186038143,
+      "prevalence": 0.22111111111111112
+    }
+  },
+  "splits": {
+    "fit": {
+      "rows": 15000,
+      "positives": 3318
+    },
+    "calibration": {
+      "rows": 4500,
+      "positives": 996
+    },
+    "validation": {
+      "rows": 4500,
+      "positives": 995
+    },
+    "test": {
+      "rows": 6000,
+      "positives": 1327
+    }
+  },
+  "test_raw": {
+    "roc_auc": 0.7765968975359256,
+    "average_precision": 0.5472831711857125,
+    "brier": 0.18184883983162053,
+    "log_loss": 0.5495214040199811,
+    "prevalence": 0.22116666666666668
+  },
+  "test_calibrated": {
+    "roc_auc": 0.7765968975359256,
+    "average_precision": 0.5472831711857125,
+    "brier": 0.136192326503937,
+    "log_loss": 0.4328210005582249,
+    "prevalence": 0.22116666666666668
+  },
+  "test_comparison": {
+    "logistic": {
+      "roc_auc": 0.709774005167817,
+      "average_precision": 0.49155741202600856,
+      "brier": 0.1477926544535557,
+      "log_loss": 0.4742801788472324,
+      "prevalence": 0.22116666666666668
+    },
+    "gradient_boosting": {
+      "roc_auc": 0.7765968975359256,
+      "average_precision": 0.5472831711857125,
+      "brier": 0.136192326503937,
+      "log_loss": 0.4328210005582249,
+      "prevalence": 0.22116666666666668
+    }
+  },
+  "review_budget_validation": 0.2,
+  "validation_review": {
+    "threshold": 0.32469163900876163,
+    "tn": 3128,
+    "fp": 377,
+    "fn": 473,
+    "tp": 522,
+    "precision": 0.5806451612903226,
+    "recall": 0.5246231155778894,
+    "review_rate": 0.19977777777777778,
+    "fpr": 0.10756062767475036
+  },
+  "test_review": {
+    "threshold": 0.32469163900876163,
+    "tn": 4165,
+    "fp": 508,
+    "fn": 683,
+    "tp": 644,
+    "precision": 0.5590277777777778,
+    "recall": 0.4853051996985682,
+    "review_rate": 0.192,
+    "fpr": 0.10870960838861544
+  },
+  "threshold_grid": [
+    {
+      "threshold": 0.15444716206371747,
+      "tn": 2772,
+      "fp": 1901,
+      "fn": 296,
+      "tp": 1031,
+      "precision": 0.35163710777626195,
+      "recall": 0.7769404672192917,
+      "review_rate": 0.4886666666666667,
+      "fpr": 0.40680505028889363
+    },
+    {
+      "threshold": 0.26917413475050145,
+      "tn": 3954,
+      "fp": 719,
+      "fn": 589,
+      "tp": 738,
+      "precision": 0.5065202470830473,
+      "recall": 0.5561416729464959,
+      "review_rate": 0.24283333333333335,
+      "fpr": 0.1538626150224695
+    },
+    {
+      "threshold": 0.32469163900876163,
+      "tn": 4165,
+      "fp": 508,
+      "fn": 683,
+      "tp": 644,
+      "precision": 0.5590277777777778,
+      "recall": 0.4853051996985682,
+      "review_rate": 0.192,
+      "fpr": 0.10870960838861544
+    },
+    {
+      "threshold": 0.6249273246629155,
+      "tn": 4494,
+      "fp": 179,
+      "fn": 907,
+      "tp": 420,
+      "precision": 0.7011686143572621,
+      "recall": 0.3165033911077619,
+      "review_rate": 0.09983333333333333,
+      "fpr": 0.038305157286539694
+    },
+    {
+      "threshold": 0.6924401324462793,
+      "tn": 4597,
+      "fp": 76,
+      "fn": 1092,
+      "tp": 235,
+      "precision": 0.7556270096463023,
+      "recall": 0.17709118311981914,
+      "review_rate": 0.051833333333333335,
+      "fpr": 0.016263642199871604
+    },
+    {
+      "threshold": 0.7527287499250767,
+      "tn": 4641,
+      "fp": 32,
+      "fn": 1211,
+      "tp": 116,
+      "precision": 0.7837837837837838,
+      "recall": 0.08741522230595328,
+      "review_rate": 0.024666666666666667,
+      "fpr": 0.006847849347314359
+    },
+    {
+      "threshold": 0.7588624861015272,
+      "tn": 4667,
+      "fp": 6,
+      "fn": 1284,
+      "tp": 43,
+      "precision": 0.8775510204081632,
+      "recall": 0.03240391861341371,
+      "review_rate": 0.008166666666666666,
+      "fpr": 0.0012839717526214422
+    },
+    {
+      "threshold": 0.7598983887737021,
+      "tn": 4668,
+      "fp": 5,
+      "fn": 1288,
+      "tp": 39,
+      "precision": 0.8863636363636364,
+      "recall": 0.0293896006028636,
+      "review_rate": 0.007333333333333333,
+      "fpr": 0.0010699764605178687
+    },
+    {
+      "threshold": 0.789084470271819,
+      "tn": 4672,
+      "fp": 1,
+      "fn": 1309,
+      "tp": 18,
+      "precision": 0.9473684210526315,
+      "recall": 0.013564431047475508,
+      "review_rate": 0.0031666666666666666,
+      "fpr": 0.00021399529210357372
+    }
+  ],
+  "reliability": [
+    {
+      "bin": 0,
+      "count": 1720,
+      "mean_probability": 0.06767226461887993,
+      "observed_rate": 0.06627906976744186
+    },
+    {
+      "bin": 1,
+      "count": 2132,
+      "mean_probability": 0.1434823768328558,
+      "observed_rate": 0.14352720450281425
+    },
+    {
+      "bin": 2,
+      "count": 899,
+      "mean_probability": 0.24359040899440568,
+      "observed_rate": 0.25695216907675195
+    },
+    {
+      "bin": 3,
+      "count": 336,
+      "mean_probability": 0.3459999795266245,
+      "observed_rate": 0.3482142857142857
+    },
+    {
+      "bin": 4,
+      "count": 195,
+      "mean_probability": 0.45063073867270415,
+      "observed_rate": 0.4307692307692308
+    },
+    {
+      "bin": 5,
+      "count": 108,
+      "mean_probability": 0.5428713957386921,
+      "observed_rate": 0.4537037037037037
+    },
+    {
+      "bin": 6,
+      "count": 332,
+      "mean_probability": 0.6661425416567575,
+      "observed_rate": 0.6536144578313253
+    },
+    {
+      "bin": 7,
+      "count": 278,
+      "mean_probability": 0.7427325961746846,
+      "observed_rate": 0.7517985611510791
+    }
+  ],
+  "importance": [
+    {
+      "feature": "PAY_1",
+      "mean_ap_drop": 0.22086403324718087,
+      "std": 0.0070687783914614045
+    },
+    {
+      "feature": "PAY_2",
+      "mean_ap_drop": 0.01819936781966247,
+      "std": 0.004176925073300899
+    },
+    {
+      "feature": "PAY_6",
+      "mean_ap_drop": 0.01565785873618238,
+      "std": 0.0015276699703031917
+    },
+    {
+      "feature": "BILL_AMT1",
+      "mean_ap_drop": 0.013408133150701626,
+      "std": 0.00036087377157176904
+    },
+    {
+      "feature": "LIMIT_BAL",
+      "mean_ap_drop": 0.01104166730475394,
+      "std": 0.0012232497797983288
+    },
+    {
+      "feature": "PAY_3",
+      "mean_ap_drop": 0.01030756474871434,
+      "std": 0.00443665667578197
+    },
+    {
+      "feature": "PAY_4",
+      "mean_ap_drop": 0.006851789760658404,
+      "std": 0.0009969037055679497
+    },
+    {
+      "feature": "PAY_AMT3",
+      "mean_ap_drop": 0.0056787852771460106,
+      "std": 0.0005166246089380354
+    },
+    {
+      "feature": "PAY_AMT2",
+      "mean_ap_drop": 0.003938076610775536,
+      "std": 0.0020587438399595746
+    },
+    {
+      "feature": "BILL_AMT6",
+      "mean_ap_drop": 0.0036827752601145125,
+      "std": 0.0011424000358669956
+    },
+    {
+      "feature": "BILL_AMT2",
+      "mean_ap_drop": 0.0029911415562288526,
+      "std": 0.0019564167845303707
+    },
+    {
+      "feature": "PAY_AMT1",
+      "mean_ap_drop": 0.002542429339651542,
+      "std": 0.001346947259942949
+    },
+    {
+      "feature": "PAY_5",
+      "mean_ap_drop": 0.002503198306147906,
+      "std": 0.0012100589912728812
+    },
+    {
+      "feature": "PAY_AMT5",
+      "mean_ap_drop": 0.001976150953249619,
+      "std": 0.00031770561529515407
+    },
+    {
+      "feature": "PAY_AMT4",
+      "mean_ap_drop": 0.001277365213857314,
+      "std": 0.0007959727370269784
+    },
+    {
+      "feature": "BILL_AMT3",
+      "mean_ap_drop": 0.0012648369476941184,
+      "std": 0.00025836895683465207
+    },
+    {
+      "feature": "BILL_AMT5",
+      "mean_ap_drop": 0.0006325897892737187,
+      "std": 0.0006685119423262379
+    },
+    {
+      "feature": "BILL_AMT4",
+      "mean_ap_drop": 0.00020698755643773956,
+      "std": 0.0005477287133600045
+    },
+    {
+      "feature": "PAY_AMT6",
+      "mean_ap_drop": -0.000005046006240664684,
+      "std": 0.0011838136628542443
+    }
+  ],
+  "score_psi_validation_to_test": 0.0035744560048255234,
+  "group_audit": {
+    "recorded_sex": [
+      {
+        "group": "1",
+        "n": 2378,
+        "prevalence": 0.24053826745164003,
+        "mean_probability": 0.23010868402888981,
+        "brier": 0.1473505348486434,
+        "threshold": 0.32469163900876163,
+        "tn": 1586,
+        "fp": 220,
+        "fn": 293,
+        "tp": 279,
+        "precision": 0.5591182364729459,
+        "recall": 0.48776223776223776,
+        "review_rate": 0.20984020185029437,
+        "fpr": 0.12181616832779624
+      },
+      {
+        "group": "2",
+        "n": 3622,
+        "prevalence": 0.20844837106570954,
+        "mean_probability": 0.21658976617501394,
+        "brier": 0.12886647905951074,
+        "threshold": 0.32469163900876163,
+        "tn": 2579,
+        "fp": 288,
+        "fn": 390,
+        "tp": 365,
+        "precision": 0.55895865237366,
+        "recall": 0.48344370860927155,
+        "review_rate": 0.18028713418001105,
+        "fpr": 0.1004534356470178
+      }
+    ],
+    "age_band": [
+      {
+        "group": "30–44",
+        "n": 3031,
+        "prevalence": 0.2045529528208512,
+        "mean_probability": 0.20949727698182155,
+        "brier": 0.12484614294998539,
+        "threshold": 0.32469163900876163,
+        "tn": 2177,
+        "fp": 234,
+        "fn": 314,
+        "tp": 306,
+        "precision": 0.5666666666666667,
+        "recall": 0.4935483870967742,
+        "review_rate": 0.17815902342461234,
+        "fpr": 0.09705516383243468
+      },
+      {
+        "group": "45–59",
+        "n": 995,
+        "prevalence": 0.25125628140703515,
+        "mean_probability": 0.22449763902490363,
+        "brier": 0.16092716502383744,
+        "threshold": 0.32469163900876163,
+        "tn": 659,
+        "fp": 86,
+        "fn": 148,
+        "tp": 102,
+        "precision": 0.5425531914893617,
+        "recall": 0.408,
+        "review_rate": 0.18894472361809045,
+        "fpr": 0.11543624161073826
+      },
+      {
+        "group": "under 30",
+        "n": 1909,
+        "prevalence": 0.23153483499214247,
+        "mean_probability": 0.2391930687880122,
+        "brier": 0.1406438782952666,
+        "threshold": 0.32469163900876163,
+        "tn": 1287,
+        "fp": 180,
+        "fn": 214,
+        "tp": 228,
+        "precision": 0.5588235294117647,
+        "recall": 0.5158371040723982,
+        "review_rate": 0.21372446306967,
+        "fpr": 0.12269938650306748
+      }
+    ]
+  },
+  "limitations": "Research only. Review flags are not loan decisions or fraud accusations. No production authorization. Credit split is stratified, not temporal; fraud covers only two historical days. Aggregate fairness and drift diagnostics are not compliance certifications."
+}
